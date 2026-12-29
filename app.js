@@ -43,8 +43,8 @@ function shelfHtml() {
   return `<div class="shelf">${found.map((b) => `<a class="book" href="?sach=${b.id}">${cover(b)}<h2>${esc(b.title)}</h2><p class="count">${count(b)}</p></a>`).join('')}</div>`;
 }
 function home() {
-  document.title = 'Audio lớp cô Vy';
-  main.innerHTML = `<header class="band top"><div class="wrap head"><h1>Audio lớp cô Vy</h1>
+  document.title = 'Lớp học cô Vy';
+  main.innerHTML = `<header class="band top"><div class="wrap head"><h1>Lớp học cô Vy</h1>
     ${teacher ? '<button class="primary" data-act="new">Thêm sách</button>' : ''}
     ${books.length > 5 ? `<input id="search" type="search" placeholder="Tìm sách" aria-label="Tìm sách" value="${esc(query)}">` : ''}</div></header>
     <div class="body"><div class="wrap"><div id="shelf">${shelfHtml()}</div>
