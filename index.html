@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio tiếng Anh miễn phí</title>
+<meta name="description" content="Bài nghe và sách tiếng Anh miễn phí cho lớp học.">
+<meta name="theme-color" content="#ffcb2e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect y='5' width='32' height='22' rx='4' fill='%23e8452f'/><circle cx='10' cy='15' r='4' fill='white'/><circle cx='22' cy='15' r='4' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="main"></main>
+
+<section id="player" aria-label="Trình phát" hidden>
+  <div class="now">
+    <svg class="tape" viewBox="0 0 60 38" aria-hidden="true"><use href="#tape"/></svg>
+    <div class="names"><strong id="pTitle"></strong><span id="pBook"></span></div>
+  </div>
+  <div class="controls">
+    <button id="back" class="round" aria-label="Lùi 5 giây">−5s</button>
+    <button id="play" class="round big" aria-label="Phát"></button>
+    <button id="fwd" class="round" aria-label="Tới 5 giây">+5s</button>
+  </div>
+  <div class="seek">
+    <span id="cur">0:00</span>
+    <input id="bar" type="range" min="0" max="1" step="0.1" value="0" aria-label="Vị trí trong bài">
+    <span id="dur">0:00</span>
+  </div>
+  <div class="opts">
+    <label>Tốc độ
+      <select id="rate"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select>
+    </label>
+    <button id="loop" class="chip" aria-pressed="false">Lặp lại</button>
+  </div>
+  <audio id="audio" preload="metadata"></audio>
+</section>
+
+<dialog id="bookDialog">
+  <form id="bookForm">
+    <label>Tên sách<input name="title" maxlength="120" required autocomplete="off"></label>
+    <label>Ghi chú cho học viên<textarea name="note" rows="3" maxlength="1000"></textarea></label>
+    <label>Ảnh bìa<input name="cover" type="file" accept="image/*"></label>
+    <p class="error" role="alert"></p>
+    <div class="row"><button class="primary">Lưu</button><button type="button" class="plain" data-close>Hủy</button>
+    <button type="button" class="danger" id="delBook">Xóa sách</button></div>
+  </form>
+</dialog>
+<dialog id="wordDialog">
+  <form method="dialog">
+    <label>Mật mã<input id="word" type="text" inputmode="email" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false"></label>
+    <div class="row"><button class="plain">Đóng</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tape" viewBox="0 0 60 38">
+    <rect width="60" height="38" rx="4" fill="var(--shell,#e8452f)"/>
+    <rect x="5" y="5" width="50" height="22" rx="2" fill="#fff"/>
+    <path d="M9 9.5h42" stroke="var(--shell,#e8452f)" stroke-width="1.6"/>
+    <rect x="13" y="13" width="34" height="11" rx="5.5" fill="#17233f"/>
+    <g class="reel"><circle cx="19.5" cy="18.5" r="4" fill="#fff"/><path d="M19.5 14.5v8M16 16.5l7 4M23 16.5l-7 4" stroke="#17233f"/></g>
+    <g class="reel r2"><circle cx="40.5" cy="18.5" r="4" fill="#fff"/><path d="M40.5 14.5v8M37 16.5l7 4M44 16.5l-7 4" stroke="#17233f"/></g>
+    <path d="M15 38l3-7h24l3 7z" fill="#17233f" opacity=".3"/>
+  </symbol>
+</svg>
+<script src="app.js"></script>
+</body>
+</html>
