@@ -10,7 +10,6 @@ let books = [], owner = false, teacher = false, signedOut = false, loadError = f
 
 const bookId = () => new URLSearchParams(location.search).get('sach');
 const current = () => books.find((b) => b.id === bookId());
-const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
 let toastTimer;
 function toast(t) { $('#toast').textContent = t; $('#toast').classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => $('#toast').classList.remove('show'), 4000); }
 
@@ -132,7 +131,6 @@ function start(file, book) {
   const old = playing?.file.id;
   playing = { file, book };
   audio.src = 'media/' + file.media;
-  audio.playbackRate = audio.defaultPlaybackRate = Number($('#rate').value);
   $('#pTitle').textContent = file.title; $('#pBook').textContent = (file.unit != null ? `Unit ${file.unit}, ` : '') + book.title;
   $('#cur').textContent = $('#dur').textContent = '0:00'; $('#bar').value = 0;
   $('#player').hidden = false; document.body.classList.add('playing-bar');
@@ -157,9 +155,7 @@ audio.addEventListener('timeupdate', () => { if (!dragging) { $('#bar').value = 
 $('#bar').addEventListener('input', (e) => { dragging = true; $('#cur').textContent = time(e.target.value); });
 $('#bar').addEventListener('change', (e) => { dragging = false; audio.currentTime = Number(e.target.value); });
 $('#play').onclick = toggle; $('#back').onclick = () => jump(-5); $('#fwd').onclick = () => jump(5);
-$('#rate').onchange = (e) => { audio.playbackRate = audio.defaultPlaybackRate = Number(e.target.value); store.set('rate', e.target.value); };
 $('#loop').onclick = (e) => { audio.loop = !audio.loop; e.currentTarget.setAttribute('aria-pressed', audio.loop); };
-if ([...$('#rate').options].some((o) => o.value === store.get('rate'))) $('#rate').value = store.get('rate');
 if ('mediaSession' in navigator) for (const [k, s] of [['seekbackward', -5], ['seekforward', 5]]) navigator.mediaSession.setActionHandler(k, () => jump(s));
 
 /* Teacher: uploads are sent in pieces so long recordings get through. */
