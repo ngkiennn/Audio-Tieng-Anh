@@ -40,7 +40,7 @@ function shelfHtml() {
   if (loadError) return '<p class="empty">Không tải được danh sách sách. <button class="plain" data-act="reload">Thử lại</button></p>';
   if (!books.length) return `<p class="empty">Chưa có sách nào.</p>`;
   if (!found.length) return `<p class="empty">Không có sách nào khớp với “${esc(query)}”.</p>`;
-  return `<div class="shelf">${found.map((b) => `<a class="book" href="?sach=${b.id}">${cover(b)}<h2>${esc(b.title)}</h2><p class="count">${count(b)}</p></a>`).join('')}</div>`;
+  return `<div class="shelf">${found.map((b) => `<a class="book" href="?sach=${b.id}">${cover(b)}<div class="info"><h2>${esc(b.title)}</h2><p class="count">${count(b)}</p></div></a>`).join('')}</div>`;
 }
 function home() {
   document.title = 'Lớp học cô Vy';
