@@ -127,3 +127,15 @@ dialog::backdrop { background: #17233f99; }
 .foot { margin-top: 48px; }
 @media (max-width: 480px) { .book { gap: 16px; padding: 18px; } .book .cover { width: 122px; } .book h2 { font-size: 1.08rem; } .foot-row { padding-top: 10px; } .top { padding-top: calc(14px + var(--st)); padding-bottom: 14px; } .top h1 { font-size: 1.35rem; } .shelf { gap: 16px; } .body:has(.shelf) { padding-top: 18px; } .head .cover { width: 120px; } .track { gap: 10px; } .small { padding: 6px; } }
 @media (max-width: 370px) { .book { gap: 14px; padding: 14px; } .book .cover { width: 96px; } .pill { padding: 0 16px; } }
+@media (max-width: 480px) {
+  .top { padding-top: calc(10px + var(--st)); padding-bottom: 10px; } .top h1 { font-size: 1.2rem; }
+  .bar { padding-top: calc(2px + var(--st)); padding-bottom: 2px; }
+  .under { padding-top: 4px; padding-bottom: 14px; }
+  .under .head { flex-wrap: nowrap; gap: 14px; }
+  .under .cover { width: 64px; }
+  .under .about { flex: 1; min-width: 0; }
+  .under h1 { font-size: 1.15rem; line-height: 1.35; letter-spacing: 0; }
+  .under .note { margin-top: 4px; font-size: .92rem; }
+  .under .row { margin-top: 10px; }
+  .body { padding-top: 18px; }
+}
