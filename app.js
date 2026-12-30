@@ -33,6 +33,7 @@ function cover(b) {
   return `<div class="cover" style="--shell:${shell};--tint:${tint}">${b.cover ? `<img src="media/${b.cover}" alt="" loading="lazy">` : '<svg viewBox="0 0 60 38" aria-hidden="true"><use href="#tape"/></svg>'}</div>`;
 }
 const count = (b) => { const a = b.files.filter((f) => f.kind === 'audio').length, d = b.files.length - a; return [a && `${a} bài nghe`, d && `${d} PDF`].filter(Boolean).join(', ') || 'Chưa có bài'; };
+const units = (b) => new Set(b.files.filter((f) => f.unit != null).map((f) => f.unit)).size;
 const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
 
 function shelfHtml() {
@@ -40,7 +41,8 @@ function shelfHtml() {
   if (loadError) return '<p class="empty">Không tải được danh sách sách. <button class="plain" data-act="reload">Thử lại</button></p>';
   if (!books.length) return `<p class="empty">Chưa có sách nào.</p>`;
   if (!found.length) return `<p class="empty">Không có sách nào khớp với “${esc(query)}”.</p>`;
-  return `<div class="shelf">${found.map((b) => `<a class="book" href="?sach=${b.id}">${cover(b)}<div class="info"><h2>${esc(b.title)}</h2><p class="count">${count(b)}</p></div></a>`).join('')}</div>`;
+  return `<div class="shelf">${found.map((b) => `<a class="book" href="?sach=${b.id}">${cover(b)}<div class="info"><h2>${esc(b.title)}</h2>${units(b) ? `<p class="count">${units(b)} Unit</p>` : ''}${b.note ? `<p class="blurb">${esc(b.note)}</p>` : ''}
+    <div class="foot-row"><span class="total">${count(b)}</span><span class="pill">${b.files.some((x) => x.kind === 'audio') ? 'Nghe ngay' : 'Mở sách'}</span></div></div></a>`).join('')}</div>`;
 }
 function home() {
   document.title = 'Lớp học cô Vy';
